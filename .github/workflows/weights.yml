@@ -11,10 +11,7 @@ jobs:
     runs-on: ubuntu-latest
     # PyTorch 1.6 only has wheels for older versions of Python, which the runner
     # lacks, so we use a container.
-    container:
-      image: python:3.8
-      # Avoid bus errors from PyTorch exceeding the default shared memory size.
-      options: --shm-size=1g
+    container: python:3.8
 
     steps:
     - name: Checkout
@@ -27,7 +24,7 @@ jobs:
 
     - name: Generate
       run: |
-        python -m pastiche.vgg19 --num-jobs "$(nproc)" \
+        python -m pastiche.vgg19 \
           vgg19_weights_tf_dim_ordering_tf_kernels_notop.h5 \
           vgg19_weights_tf_dim_ordering_tf_kernels_notop_q.bin
 
