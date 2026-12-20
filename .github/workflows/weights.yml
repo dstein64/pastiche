@@ -11,7 +11,10 @@ jobs:
     runs-on: ubuntu-latest
     # PyTorch 1.6 only has wheels for older versions of Python, which the runner
     # lacks, so we use a container.
-    container: python:3.8
+    container:
+      image: python:3.8
+      # Avoid bus errors from PyTorch exceeding the default shared memory size.
+      options: --shm-size=1g
 
     steps:
     - name: Checkout
