@@ -34,5 +34,5 @@ jobs:
     - name: Upload
       uses: actions/upload-artifact@v7
       with:
-        name: weights
         path: vgg19_weights_tf_dim_ordering_tf_kernels_notop_q.bin
+        archive: false
