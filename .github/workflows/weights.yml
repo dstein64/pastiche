@@ -1,0 +1,33 @@
+name: weights
+# When the 'permissions' key is specified, unspecified permission scopes (e.g.,
+# actions, checks, etc.) are set to no access (none).
+permissions:
+  contents: read
+on:
+  workflow_dispatch:
+
+jobs:
+  weights:
+    runs-on: ubuntu-latest
+    # PyTorch 1.6 only has wheels for older versions of Python, which the runner
+    # lacks, so we use a container.
+    container: python:3.8
+
+    steps:
+    - name: Checkout
+      uses: actions/checkout@v7
+
+    - name: Install
+      run: pip install torch==1.6.0 '.[dev]'
+
+    - name: Generate
+      run: |
+        python -m pastiche.vgg19 --num-jobs "$(nproc)" \
+          vgg19_weights_tf_dim_ordering_tf_kernels_notop.h5 \
+          vgg19_weights_tf_dim_ordering_tf_kernels_notop_q.bin
+
+    - name: Upload
+      uses: actions/upload-artifact@v7
+      with:
+        name: weights
+        path: vgg19_weights_tf_dim_ordering_tf_kernels_notop_q.bin
