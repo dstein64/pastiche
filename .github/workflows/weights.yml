@@ -20,6 +20,8 @@ jobs:
     - name: Checkout
       uses: actions/checkout@v7
 
+    # Use the earliest PyTorch version that saves in zipfile format by default,
+    # for compatibility with older versions.
     - name: Install
       run: pip install torch==1.6.0 '.[dev]'
 
